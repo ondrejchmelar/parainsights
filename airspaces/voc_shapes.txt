@@ -173,7 +173,8 @@ lklomn 14/32 closed en 15,2084 1816,-526 833,-1204 -968,1406
 lklu 02/20 closed en -1041,1499 345,1089 -212,-618 -364,-2155 -2402,-2065,700 -1780,-384
 lklukl 13/31 closed en -915,1769 648,186 -50,-503 -1613,1080
 lklukl 13/31 closed en -220,2454 1342,870 648,186 -915,1769
-lkmilo 09/27 closed en -904,85 1427,-179 1244,-1797 -1087,-1533
+# LKMILO: redrawn off the chart of 26 NOV 2026 — 5 km long, the runway on its north leg.
+lkmilo 09/27 closed en -2275,18,330 2755,-17,330 2755,-1660,330 -2275,-1625,330
 lkmist 16/34 closed en -219,1396 383,-1542 -789,-1782 -1391,1156
 lkmo 02L/20R closed en -646,-1884 779,-2402 2146,1351 721,1870
 lknapa 06/24 closed en -1508,146 -1107,-595 900,490 499,1231
@@ -225,3 +226,6 @@ lkza 10R/28L closed en -2033,1638 1946,1195 1780,-281 -2196,178
 lkza 10R/28L closed en -2196,178 1780,-281 1595,-1802 -2378,-1327
 lkzn 08/26 closed en -1356,1301 1576,1666 1745,253 -1190,-112
 lkzn 08/26 closed en -1190,-112 1745,253 1912,-1179 -1022,-1544
+# `height ident ft`: the circuit altitude the chart prints where the text gives none
+# (feet AMSL, both of a field's loops). LKKOST: 1300 ft on the chart of 26 NOV 2026.
+height lkkost 1300

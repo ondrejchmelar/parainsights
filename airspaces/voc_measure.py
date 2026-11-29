@@ -359,6 +359,7 @@ def write(known):
 
     traced: dict[tuple[str, str], list] = {}
     shifts: dict[str, tuple[float, float]] = {}
+    heights: dict[str, int] = {}
     for line in SHAPES.read_text().splitlines():
         if not line.strip() or line.startswith("#"):
             continue
@@ -367,6 +368,10 @@ def write(known):
             # `shift lkbr 150,-850`: the chart draws the strip that far from the real
             # one; every outline of the field is moved by it.
             shifts[name] = tuple(float(v) for v in kind.split(","))
+            continue
+        if ident == "height":
+            # `height lkkost 1300`: the circuit altitude the chart prints, feet AMSL.
+            heights[name] = int(kind)
             continue
         if kind == "none":
             traced.setdefault((ident, name), [])
@@ -418,6 +423,9 @@ def write(known):
         for shapes in data.get(ident.upper(), {}).get("runways", {}).values():
             for shape in shapes:
                 shape["points"] = [(round(e + de), round(n + dn), *r) for e, n, *r in shape["points"]]
+    for ident, ft in heights.items():
+        data.setdefault(ident.upper(), {"scale": round(scales.get(ident) or 0, 2),
+                                        "runways": {}})["ft"] = ft
     body = pprint.pformat(data, width=96, sort_dicts=True)
     OUTPUT.write_text(f'''"""Traffic circuits off the AIP's VOC charts — generated, do not edit.
 
@@ -428,7 +436,8 @@ how a chart is read. Per aerodrome: `scale`, the chart's metres a pixel, and per
 U a one-way strip publishes), as points in metres east and north of the reference
 point — the chart's centre — each with the radius of its turn as a third value where it
 has its own (`circuits.clean`). **An empty list means the runway has no circuit of its
-own**: a parallel or duplicate runway, whose sibling's circuit is the one flown.
+own**: a parallel or duplicate runway, whose sibling's circuit is the one flown. `ft`,
+where present, is the circuit altitude the chart prints and the text does not.
 
 A runway that is not here keeps the standard box (`circuits.BESIDE_M`/`BEYOND_M`): its
 chart has no readable scale, or one that disagrees with the runway data. A chart that

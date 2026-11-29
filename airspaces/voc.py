@@ -7,7 +7,8 @@ how a chart is read. Per aerodrome: `scale`, the chart's metres a pixel, and per
 U a one-way strip publishes), as points in metres east and north of the reference
 point — the chart's centre — each with the radius of its turn as a third value where it
 has its own (`circuits.clean`). **An empty list means the runway has no circuit of its
-own**: a parallel or duplicate runway, whose sibling's circuit is the one flown.
+own**: a parallel or duplicate runway, whose sibling's circuit is the one flown. `ft`,
+where present, is the circuit altitude the chart prints and the text does not.
 
 A runway that is not here keeps the standard box (`circuits.BESIDE_M`/`BEYOND_M`): its
 chart has no readable scale, or one that disagrees with the runway data. A chart that
@@ -492,7 +493,8 @@ CHARTS = {'LKBA': {'runways': {'08/26': [{'closed': True,
                                               (-888, -1744)]}],
                       '03R/21L': []},
           'scale': 21.05},
- 'LKKOST': {'runways': {'09/27': [{'closed': True,
+ 'LKKOST': {'ft': 1300,
+            'runways': {'09/27': [{'closed': True,
                                    'points': [(-1879, 0),
                                               (1864, 0),
                                               (1864, 1253),
@@ -676,10 +678,10 @@ CHARTS = {'LKBA': {'runways': {'08/26': [{'closed': True,
                                             (-580, -2258)]}]},
           'scale': 21.17},
  'LKMILO': {'runways': {'09/27': [{'closed': True,
-                                   'points': [(-904, 85),
-                                              (1427, -179),
-                                              (1244, -1797),
-                                              (-1087, -1533)]}]},
+                                   'points': [(-2275, 18, 330),
+                                              (2755, -17, 330),
+                                              (2755, -1660, 330),
+                                              (-2275, -1625, 330)]}]},
             'scale': 16.86},
  'LKMIRA': {'runways': {'12/30': [{'closed': True,
                                    'points': [(-1497, 714),

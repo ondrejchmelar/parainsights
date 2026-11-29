@@ -719,7 +719,7 @@ def test_reciprocal_designators_collapse_to_one_runway():
 
 def test_an_slz_field_gets_an_okruh_marked_estimated():
     """Částkovice publishes a reference point, a runway table and no circuit altitude —
-    which is every SLZ field. The okruh is built, and says it was reconstructed."""
+    which is nearly every SLZ field. The okruh is built, and says it was reconstructed."""
     field_ = Aerodrome(icao="LKCAST", name="Částkovice", lat=49.409, lon=15.144,
                        elevation_ft=1925.0)
     field_.runways = aerodromes.runways_from_table(LKCAST_TABLE, 49.409, 15.144)
@@ -731,6 +731,26 @@ def test_an_slz_field_gets_an_okruh_marked_estimated():
         assert space.name.startswith("OKRUH LKCAST Částkovice RWY 10/28")
         assert "est" in space.name
         assert space.ceiling == "2925ft AMSL"    # elevation + 1000 ft, none published
+
+
+def test_a_circuit_altitude_in_the_remarks_is_published():
+    """Milovice states its height only in the remarks, feet alone (26 NOV 2026)."""
+    field_ = vfr("lkmilo")
+    assert field_.circuit_ft == 1750
+    assert field_.frequency == "130.540"
+
+
+def test_the_chart_height_stands_in_for_the_text():
+    """Kostomlaty's text gives no circuit altitude; its chart prints 1300 ft on both loops,
+    lower than the 1000 ft over the field the build would assume."""
+    field_ = Aerodrome(icao="LKKOST", name="Kostomlaty", lat=50.2083, lon=14.9286,
+                       elevation_ft=623.0)
+    field_.runways = aerodromes.runways_from_table(LKCAST_TABLE, 50.2083, 14.9286)
+    spaces = circuits.to_airspaces(field_)
+    assert spaces
+    for space in spaces:
+        assert space.ceiling == "1300ft AMSL"
+        assert "1300ft/400m" in space.name
 
 
 def test_the_hours_reach_the_name_because_nothing_else_can_carry_them():

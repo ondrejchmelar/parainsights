@@ -427,10 +427,18 @@ def circuit_shapes(field: Aerodrome, runway: Runway, plane: geo.Plane):
     return shapes
 
 
+def _chart_ft(field: Aerodrome) -> float | None:
+    """The circuit altitude the VOC chart prints, where the text gives none."""
+    return voc.CHARTS.get(field.icao, {}).get("ft")
+
+
 def ceiling_ft(field: Aerodrome) -> float | None:
-    """Circuit altitude in feet AMSL, published where the AIP states one."""
+    """Circuit altitude in feet AMSL, published where the AIP states one — in the text,
+    or on the VOC chart."""
     if field.circuit_ft:
         return field.circuit_ft
+    if _chart_ft(field):
+        return _chart_ft(field)
     if field.elevation_ft is not None:
         return field.elevation_ft + DEFAULT_CIRCUIT_AGL_FT
     return None
@@ -440,7 +448,7 @@ def _name(field: Aerodrome, runway: Runway, ceiling: float | None, published: bo
           side: str = "") -> str:
     """`est` marks a number the AIP did not publish — an assumed 1 000 ft circuit height,
     or a runway reconstructed from the reference point and a heading rounded to 10°.
-    Both apply to every SLZ field, none of which publishes a circuit altitude.
+    Both apply to nearly every SLZ field, whose text publishes no circuit altitude.
 
     **The operating hours go last, because the name is the only channel there is.**
     XCTrack reads a schedule for the airspace it downloads from xcontest and honours it —
@@ -478,7 +486,7 @@ def to_airspaces(field: Aerodrome) -> list[openair.Airspace]:
     ceiling = ceiling_ft(field)
     if ceiling is None:
         return []
-    published = field.circuit_ft is not None
+    published = field.circuit_ft is not None or _chart_ft(field) is not None
     out = []
     plane = geo.Plane(field.lat, field.lon) if field.lat is not None else None
     for runway in field.runways:

@@ -98,6 +98,8 @@ _ARP = re.compile(
 )
 _ELEV = re.compile(r"ELEV:\s*([\d\s]+)\s*ft\s*/\s*([\d\s]+)\s*m", re.I)
 _CIRCUIT = re.compile(r"Circuit:\s*([\d\s]+)\s*ft\s*/\s*([\d\s]+)\s*m", re.I)
+# `Traffic circuit altitude 1750 ft AMSL` in the remarks, feet only (LKMILO, 2026-11).
+_CIRCUIT_REMARK = re.compile(r"Traffic circuit altitude\s+(\d[\d\s]*?)\s*ft\s+AMSL", re.I)
 _FREQ = re.compile(r"\b([A-ZÁ-Ž][\wá-ž]+)\s+RADIO\s+(\d{3}[,.]\d{2,3})")
 # `LKTA - Tábor`, but also `LKCAST - Částkovice`: an SLZ field's ident is six letters,
 # and `LK[A-Z]{2}` matched `LKCA` and then failed on the `S`, leaving those 74 unnamed.
@@ -225,6 +227,10 @@ def parse_vfr(icao: str, page: str) -> Aerodrome:
         # file carries the number the AIP prints.
         field_.circuit_ft = _number(match.group(1))
         field_.circuit_m = _number(match.group(2))
+    else:
+        match = _CIRCUIT_REMARK.search(text)
+        if match:
+            field_.circuit_ft = _number(match.group(1))
 
     match = _FREQ.search(text)
     if match:
