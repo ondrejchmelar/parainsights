@@ -730,7 +730,7 @@ def test_an_slz_field_gets_an_okruh_marked_estimated():
     for space in spaces:
         assert space.name.startswith("OKRUH LKCAST Částkovice RWY 10/28")
         assert "est" in space.name
-        assert space.ceiling == "2925ft AMSL"    # elevation + 1000 ft, none published
+        assert space.ceiling == "2887ft AMSL"    # its chart's height; the text has none
 
 
 def test_a_circuit_altitude_in_the_remarks_is_published():

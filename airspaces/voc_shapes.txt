@@ -227,5 +227,67 @@ lkza 10R/28L closed en -2196,178 1780,-281 1595,-1802 -2378,-1327
 lkzn 08/26 closed en -1356,1301 1576,1666 1745,253 -1190,-112
 lkzn 08/26 closed en -1190,-112 1745,253 1912,-1179 -1022,-1544
 # `height ident ft`: the circuit altitude the chart prints where the text gives none
-# (feet AMSL, both of a field's loops). LKKOST: 1300 ft on the chart of 26 NOV 2026.
+# (feet AMSL, every loop of the field at the same height), read off the charts of
+# 26 NOV 2026. LKHATH, LKJIRI, LKPOCA, LKTC and LKVP print none and keep the estimate.
+height lkbole 1800
+height lkbore 1377
+height lkbrez 2700
+height lkbrto 2624
+height lkbrus 1500
+height lkbudk 1800
+height lkbyst 2900
+height lkcast 2887
+height lkcebi 1750
+height lkchar 1900
+height lkchoc 1541
+height lkchor 1700
+height lkchot 1800
+height lkchov 2198
+height lkchra 1900
+height lkchri 2230
+height lkchvo 1804
+height lkdetr 1750
+height lkdoud 2500
+height lkdruz 2500
+height lkdusn 1706
+height lkexca 1800
+height lkhlas 2000
+height lkhrad 1900
+height lkkapl 2500
+height lkkejz 2624
 height lkkost 1300
+height lkkotv 2850
+height lkkozy 1900
+height lkkram 2650
+height lkkriz 2952
+height lkkrpy 1804
+height lkkune 1800
+height lkleto 2300
+height lklomn 2700
+height lklukl 3000
+height lkmira 1500
+height lkmiro 1500
+height lkmist 2100
+height lkmlad 1700
+height lknabo 1900
+height lknach 2400
+height lknapa 2755
+height lknepl 2200
+height lknymb 1400
+height lkopav 1900
+height lkosic 2000
+height lkostr 2700
+height lkpano 2500
+height lkpavl 1600
+height lkpisk 2000
+height lkrams 2000
+height lkslus 2200
+height lkspak 2700
+height lkstet 1800
+height lkstip 2100
+height lkstrz 1600
+height lktepl 2100
+height lktere 1400
+height lktrut 2132
+height lkvrat 2000
+height lkzaho 2000
